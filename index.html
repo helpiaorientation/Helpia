@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELPiA - Trouve ton orientation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f3ff;
+    color: #29243b;
+}
+
+header {
+    background: linear-gradient(120deg, #7048e8, #3985f7);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-bottom: 0;
+    font-size: 17px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.hero h2 {
+    color: #7048e8;
+    font-size: 29px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(70, 50, 130, 0.08);
+}
+
+.card h2, .card h3 {
+    color: #7048e8;
+}
+
+.intro-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.intro-card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(70, 50, 130, 0.07);
+}
+
+.intro-card .emoji {
+    font-size: 32px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+input[type="number"], select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8d1ef;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid #e3def3;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: normal;
+    margin: 0;
+}
+
+.choice:hover {
+    background: #f5f1ff;
+    border-color: #7048e8;
+}
+
+.choice input {
+    accent-color: #7048e8;
+    width: 17px;
+    height: 17px;
+}
+
+.question-help {
+    color: #77718b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+button {
+    background: linear-gradient(120deg, #7048e8, #3985f7);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.button-center {
+    text-align: center;
+}
+
+.result-card {
+    border-left: 5px solid #7048e8;
+}
+
+.result-card h3 {
+    margin-top: 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #eee9ff;
+    color: #6540c9;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 4px 3px 4px 0;
+}
+
+.detail {
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.filiere-box {
+    background: #f1efff;
+    border-radius: 13px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    background: #29243b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 34px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HELPiA</h1>
+    <p>Découvre les métiers qui pourraient te correspondre</p>
+</header>
+
+<section class="hero">
+    <h2>Construis ton avenir avec HELPiA !</h2>
+    <p>
+        Tu ne sais pas encore quel métier choisir ?
+        Tu hésites entre plusieurs domaines ?
+        Réponds à quelques questions pour découvrir des idées de métiers,
+        des parcours d'études et des filières possibles.
+    </p>
+
+    <div class="intro-cards">
+        <div class="intro-card">
+            <div class="emoji">🧭</div>
+            <h3>Découvre</h3>
+            <p>Explore de nombreux métiers et domaines.</p>
+        </div>
+
+        <div class="intro-card">
+            <div class="emoji">🎓</div>
+            <h3>Comprends</h3>
+            <p>Découvre les études et les diplômes possibles.</p>
+        </div>
+
+        <div class="intro-card">
+            <div class="emoji">✨</div>
+            <h3>Imagine</h3>
+            <p>Découvre des pistes pour ton orientation.</p>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+<section class="card" id="questionnaire">
+    <h2>Mon profil</h2>
+    <p>
+        Réponds aux questions suivantes. Si tu hésites,
+        tu peux choisir « Je ne sais pas encore ».
+    </p>
+
+    <label for="age">Quel âge as-tu ?</label>
+    <input type="number" id="age" min="10" max="99" placeholder="Ton âge">
+
+    <label for="classe">Dans quelle classe es-tu actuellement ?</label>
+    <select id="classe">
+        <option value="inconnu">Je ne sais pas / Je préfère ne pas répondre</option>
+        <option value="6e">6e</option>
+        <option value="5e">5e</option>
+        <option value="4e">4e</option>
+        <option value="3e">3e</option>
+        <option value="seconde">Seconde</option>
+        <option value="premiere">Première</option>
+        <option value="terminale">Terminale</option>
+        <option value="bac">J'ai déjà le bac</option>
+        <option value="superieur">Études supérieures</option>
+        <option value="autre">Autre situation</option>
+    </select>
+
+    <label for="filiere">Quelle est ta filière actuelle ou envisagée ?</label>
+    <select id="filiere">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="generale">Voie générale</option>
+        <option value="technologique">Voie technologique</option>
+        <option value="professionnelle">Voie professionnelle</option>
+        <option value="apprentissage">Apprentissage</option>
+        <option value="superieur">Études supérieures</option>
+        <option value="autre">Autre</option>
+    </select>
+
+    <label>Quelles matières aimes-tu ?</label>
+    <p class="question-help">Tu peux sélectionner plusieurs réponses.</p>
+    <div class="choice-grid" id="matieresAimees"></div>
+
+    <label>Dans quelles matières te sens-tu plutôt à l'aise ?</label>
+    <p class="question-help">Tu peux aussi choisir « Je ne sais pas ».</p>
+    <div class="choice-grid" id="matieresFortes"></div>
+
+    <label>Quels domaines t'intéressent ?</label>
+    <div class="choice-grid" id="domaines"></div>
+
+    <label for="relation">Quel type de relation avec les autres préfères-tu ?</label>
+    <select id="relation">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="public">Être souvent en contact avec des personnes</option>
+        <option value="equipe">Travailler en équipe</option>
+        <option value="seul">Travailler plutôt seul(e)</option>
+        <option value="variable">Un mélange de tout cela</option>
+    </select>
+
+    <label for="environnement">Dans quel environnement aimerais-tu travailler ?</label>
+    <select id="environnement">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="bureau">Dans un bureau</option>
+        <option value="exterieur">À l'extérieur</option>
+        <option value="hopital">Dans un hôpital ou un établissement de santé</option>
+        <option value="ecole">Dans une école ou un établissement éducatif</option>
+        <option value="atelier">Dans un atelier ou un laboratoire</option>
+        <option value="variable">Dans des lieux variés</option>
+    </select>
+
+    <label for="etudes">Quel type d'études préfères-tu ?</label>
+    <select id="etudes">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="courtes">Des études plutôt courtes</option>
+        <option value="longues">Je suis prêt(e) à faire de longues études</option>
+        <option value="pratique">Des formations pratiques et concrètes</option>
+        <option value="theorique">Des études plutôt théoriques</option>
+        <option value="alternance">Une formation en alternance</option>
+        <option value="variable">Je suis ouvert(e) à plusieurs possibilités</option>
+    </select>
+
+    <label for="duree">Combien d'années d'études après le bac serais-tu prêt(e) à envisager ?</label>
+    <select id="duree">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="2">Environ 2 ans</option>
+        <option value="3">Environ 3 ans</option>
+        <option value="5">Environ 5 ans</option>
+        <option value="8">Plus de 5 ans</option>
+        <option value="ouvert">Je suis ouvert(e) à toutes les durées</option>
+    </select>
+
+    <label for="priorite">Qu'est-ce qui compte le plus dans ton futur métier ?</label>
+    <select id="priorite">
+        <option value="inconnu">Je ne sais pas encore</option>
+        <option value="aider">Aider les autres</option>
+        <option value="creer">Créer et imaginer</option>
+        <option value="analyser">Réfléchir, chercher et résoudre des problèmes</option>
+        <option value="organiser">Organiser et diriger</option>
+        <option value="bouger">Bouger et être actif(ve)</option>
+        <option value="proteger">Protéger les personnes ou la nature</option>
+        <option value="communiquer">Communiquer et convaincre</option>
+        <option value="construire">Fabriquer, construire ou réparer</option>
+    </select>
+
+    <div class="button-center">
+        <button onclick="calculerMetiers()">Découvrir mes métiers</button>
+    </div>
+</section>
+
+<section class="card hidden" id="resultats">
+    <h2>Les pistes qui pourraient te correspondre</h2>
+    <p id="profilResume"></p>
+
+    <div id="filiereResultat"></div>
+    <div id="listeMetiers"></div>
+
+    <p class="question-help">
+        Les propositions sont indicatives. Elles ne constituent pas
+        un test scientifique et ne déterminent pas ton avenir.
+        Les parcours et conditions d'accès peuvent varier selon les diplômes,
+        les établissements et les spécialités choisies.
+    </p>
+
+    <div class="button-center">
+        <button onclick="recommencer()">Recommencer</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>HELPiA - Ton orientation, tes possibilités.</p>
+</footer>
+
+<script>
+const matieres = [
+    "Français",
+    "Mathématiques",
+    "Histoire-géographie",
+    "Anglais et langues",
+    "Physique-chimie",
+    "SVT",
+    "Technologie",
+    "Informatique",
+    "Arts plastiques",
+    "Musique",
+    "EPS",
+    "SES",
+    "Philosophie",
+    "Je ne sais pas encore"
+];
+
+const domaines = [
+    ["sante", "Santé et médecine"],
+    ["social", "Social et accompagnement"],
+    ["education", "Éducation et enseignement"],
+    ["numerique", "Informatique et numérique"],
+    ["science", "Sciences et recherche"],
+    ["droit", "Droit et justice"],
+    ["commerce", "Commerce et gestion"],
+    ["art", "Art, mode et création"],
+    ["communication", "Communication et médias"],
+    ["nature", "Nature et environnement"],
+    ["construction", "Bâtiment et construction"],
+    ["industrie", "Industrie et technique"],
+    ["sport", "Sport"],
+    ["securite", "Sécurité et protection"],
+    ["tourisme", "Tourisme et accueil"],
+    ["transport", "Transport et logistique"],
+    ["inconnu", "Je ne sais pas encore"]
+];
+
+function creerChoix(id, liste, type) {
+    const conteneur = document.getElementById(id);
+
+    liste.forEach((element, index) => {
+        const valeur = type === "domaines" ? element[0] : element;
+        const texte = type === "domaines" ? element[1] : element;
+
+        const label = document.createElement("label");
+        label.className = "choice";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = id;
+        input.value = valeur;
+
+        if (valeur === "inconnu" || texte === "Je ne sais pas encore") {
+            input.addEventListener("change", function() {
+                if (this.checked) {
+                    conteneur.querySelectorAll("input").forEach(other => {
+                        if (other !== this) other.checked = false;
+                    });
+                }
+            });
+        } else {
+            input.addEventListener("change", function() {
+                const inconnu = conteneur.querySelector('input[value="inconnu"]');
+                if (this.checked && inconnu) inconnu.checked = false;
+            });
+        }
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(texte));
+        conteneur.appendChild(label);
+    });
+}
+
+creerChoix("matieresAimees", matieres);
+creerChoix("matieresFortes", matieres);
+creerChoix("domaines", domaines, "domaines");
+
+const metiers = [
+{
+nom:"Médecin",
+domaine:"sante",
+matieres:["SVT","Physique-chimie"],
+priorite:["aider","analyser"],
+relation:["public","equipe"],
+environnement:["hopital"],
+duree:9,
+diplome:"Diplôme d'État de docteur en médecine.",
+parcours:"Études de médecine à l'université, avec plusieurs étapes de formation et une spécialisation selon le projet.",
+filieres:["generale"],
+description:"Diagnostique des maladies, accompagne les patients et propose des traitements.",
+qualites:"Écoute, rigueur, connaissances scientifiques et capacité à travailler en équipe."
+},
+{
+nom:"Infirmier / Infirmière",
+domaine:"sante",
+matieres:["SVT"],
+priorite:["aider","proteger"],
+relation:["public","equipe"],
+environnement:["hopital"],
+duree:3,
+diplome:"Diplôme d'État d'infirmier.",
+parcours:"Formation en institut de formation en soins infirmiers (IFSI), généralement sur trois ans après le bac.",
+filieres:["generale","technologique"],
+description:"Prodigue des soins, surveille l'état des patients et les accompagne.",
+qualites:"Empathie, organisation, attention et esprit d'équipe."
+},
+{
+nom:"Psychologue",
+domaine:"sante",
+matieres:["SVT","Français","SES"],
+priorite:["aider","analyser"],
+relation:["public"],
+environnement:["bureau","hopital"],
+duree:5,
+diplome:"Licence puis master de psychologie.",
+parcours:"Études universitaires en psychologie jusqu'au master.",
+filieres:["generale"],
+description:"Aide les personnes à comprendre leurs difficultés et leur fonctionnement psychologique.",
+qualites:"Écoute, patience, analyse et respect de la confidentialité."
+},
+{
+nom:"Vétérinaire",
+domaine:"sante",
+matieres:["SVT","Physique-chimie","Mathématiques"],
+priorite:["aider","proteger"],
+relation:["public"],
+environnement:["atelier","variable"],
+duree:6,
+diplome:"Diplôme d'État de docteur vétérinaire.",
+parcours:"Accès aux écoles vétérinaires par différentes voies de sélection et formation spécialisée.",
+filieres:["generale","technologique"],
+description:"Soigne les animaux et conseille leurs propriétaires.",
+qualites:"Rigueur, connaissances scientifiques et intérêt pour les animaux."
+},
+{
+nom:"Dentiste",
+domaine:"sante",
+matieres:["SVT","Physique-chimie"],
+priorite:["aider","analyser"],
+relation:["public"],
+environnement:["bureau","hopital"],
+duree:6,
+diplome:"Diplôme d'État de docteur en chirurgie dentaire.",
+parcours:"Études universitaires en odontologie.",
+filieres:["generale"],
+description:"Prévient et soigne les problèmes liés aux dents et à la bouche.",
+qualites:"Précision, concentration et relation avec les patients."
+},
+{
+nom:"Kinésithérapeute",
+domaine:"sante",
+matieres:["SVT","EPS"],
+priorite:["aider","bouger"],
+relation:["public"],
+environnement:["hopital","bureau"],
+duree:5,
+diplome:"Diplôme d'État de masseur-kinésithérapeute.",
+parcours:"Accès à une formation en institut de formation en masso-kinésithérapie après une première année universitaire adaptée.",
+filieres:["generale"],
+description:"Aide les personnes à retrouver ou améliorer leurs capacités physiques.",
+qualites:"Patience, pédagogie et intérêt pour le corps humain."
+},
+{
+nom:"Éducateur spécialisé",
+domaine:"social",
+matieres:["Français","Histoire-géographie","SES"],
+priorite:["aider","proteger"],
+relation:["public","equipe"],
+environnement:["variable"],
+duree:3,
+diplome:"Diplôme d'État d'éducateur spécialisé.",
+parcours:"Formation spécialisée en travail social, généralement en trois ans.",
+filieres:["generale","technologique","professionnelle"],
+description:"Accompagne des personnes dans des situations sociales ou personnelles difficiles.",
+qualites:"Écoute, patience et sens de l'accompagnement."
+},
+{
+nom:"Assistant de service social",
+domaine:"social",
+matieres:["Français","Histoire-géographie","SES"],
+priorite:["aider","proteger"],
+relation:["public"],
+environnement:["bureau","variable"],
+duree:3,
+diplome:"Diplôme d'État d'assistant de service social.",
+parcours:"Formation spécialisée en travail social.",
+filieres:["generale","technologique","professionnelle"],
+description:"Informe et accompagne les personnes dans leurs démarches et difficultés sociales.",
+qualites:"Écoute, organisation et connaissance des dispositifs sociaux."
+},
+{
+nom:"Professeur des écoles",
+domaine:"education",
+matieres:["Français","Mathématiques","Histoire-géographie","SVT"],
+priorite:["aider","communiquer"],
+relation:["public","equipe"],
+environnement:["ecole"],
+duree:5,
+diplome:"Master et concours de recrutement selon les règles en vigueur.",
+parcours:"Études supérieures puis préparation et réussite au concours de recrutement.",
+filieres:["generale"],
+description:"Enseigne plusieurs matières aux élèves de l'école maternelle ou élémentaire.",
+qualites:"Pédagogie, patience et organisation."
+},
+{
+nom:"Professeur au collège ou au lycée",
+domaine:"education",
+matieres:["Français","Mathématiques","Histoire-géographie","Anglais et langues","SVT"],
+priorite:["aider","communiquer"],
+relation:["public","equipe"],
+environnement:["ecole"],
+duree:5,
+diplome:"Master et concours de l'enseignement selon la discipline.",
+parcours:"Études universitaires dans une matière puis préparation au concours adapté.",
+filieres:["generale"],
+description:"Transmet ses connaissances et accompagne les élèves dans leurs apprentissages.",
+qualites:"Pédagogie, maîtrise de sa matière et communication."
+},
+{
+nom:"Développeur informatique",
+domaine:"numerique",
+matieres:["Mathématiques","Informatique","Technologie"],
+priorite:["analyser","creer"],
+relation:["equipe","seul"],
+environnement:["bureau"],
+duree:3,
+diplome:"BTS, BUT, licence ou diplôme d'école selon le parcours.",
+parcours:"Plusieurs formations sont possibles, du bac+2 au bac+5.",
+filieres:["generale","technologique","professionnelle"],
+description:"Conçoit et programme des logiciels, applications ou sites web.",
+qualites:"Logique, créativité et persévérance."
+},
+{
+nom:"Administrateur réseaux",
+domaine:"numerique",
+matieres:["Mathématiques","Informatique","Technologie"],
+priorite:["analyser","construire"],
+relation:["equipe"],
+environnement:["bureau"],
+duree:2,
+diplome:"BTS, BUT ou diplôme spécialisé en informatique et réseaux.",
+parcours:"Formations techniques en informatique, réseaux et cybersécurité.",
+filieres:["generale","technologique","professionnelle"],
+description:"Gère les réseaux informatiques et veille à leur bon fonctionnement.",
+qualites:"Méthode, logique et résolution de problèmes."
+},
+{
+nom:"Data analyst",
+domaine:"numerique",
+matieres:["Mathématiques","Informatique","SES"],
+priorite:["analyser"],
+relation:["equipe","seul"],
+environnement:["bureau"],
+duree:3,
+diplome:"BUT, licence ou master dans les données, les statistiques ou l'informatique.",
+parcours:"Formations en statistiques, informatique, mathématiques ou gestion des données.",
+filieres:["generale","technologique"],
+description:"Étudie des données pour aider à comprendre une situation et prendre des décisions.",
+qualites:"Curiosité, logique et précision."
+},
+{
+nom:"Ingénieur",
+domaine:"science",
+matieres:["Mathématiques","Physique-chimie","Informatique"],
+priorite:["analyser","construire"],
+relation:["equipe"],
+environnement:["bureau","atelier"],
+duree:5,
+diplome:"Diplôme d'ingénieur reconnu ou parcours universitaire équivalent.",
+parcours:"École d'ingénieurs, classe préparatoire ou parcours universitaire selon les admissions.",
+filieres:["generale","technologique"],
+description:"Conçoit des solutions techniques ou scientifiques dans de nombreux secteurs.",
+qualites:"Analyse, créativité et travail en équipe."
+},
+{
+nom:"Chercheur scientifique",
+domaine:"science",
+matieres:["Mathématiques","Physique-chimie","SVT"],
+priorite:["analyser","proteger"],
+relation:["equipe","seul"],
+environnement:["atelier","bureau"],
+duree:8,
+diplome:"Doctorat dans une discipline scientifique.",
+parcours:"Études universitaires longues, généralement jusqu'au doctorat.",
+filieres:["generale"],
+description:"Étudie des questions scientifiques et contribue à produire de nouvelles connaissances.",
+qualites:"Curiosité, rigueur et patience."
+},
+{
+nom:"Avocat",
+domaine:"droit",
+matieres:["Français","Histoire-géographie","SES","Philosophie"],
+priorite:["communiquer","aider"],
+relation:["public"],
+environnement:["bureau"],
+duree:5,
+diplome:"Master en droit, examen d'accès et formation professionnelle.",
+parcours:"Études de droit à l'université puis formation professionnelle et examen requis.",
+filieres:["generale"],
+description:"Conseil et défense des personnes ou des organisations dans le cadre du droit.",
+qualites:"Argumentation, rigueur et expression orale."
+},
+{
+nom:"Notaire",
+domaine:"droit",
+matieres:["Français","Histoire-géographie","SES"],
+priorite:["organiser","aider"],
+relation:["public"],
+environnement:["bureau"],
+duree:5,
+diplome:"Diplôme supérieur de notariat ou parcours professionnel adapté.",
+parcours:"Études supérieures en droit puis formation notariale.",
+filieres:["generale"],
+description:"Authentifie des actes et accompagne les personnes dans des démarches juridiques.",
+qualites:"Précision, organisation et discrétion."
+},
+{
+nom:"Comptable",
+domaine:"commerce",
+matieres:["Mathématiques","SES"],
+priorite:["analyser","organiser"],
+relation:["equipe","seul"],
+environnement:["bureau"],
+duree:2,
+diplome:"BTS comptabilité et gestion, BUT ou diplôme supérieur de comptabilité.",
+parcours:"Plusieurs parcours existent, du bac+2 aux études supérieures spécialisées.",
+filieres:["generale","technologique","professionnelle"],
+description:"Suit les comptes, prépare des documents financiers et vérifie les opérations.",
+qualites:"Organisation, précision et logique."
+},
+{
+nom:"Responsable marketing",
+domaine:"commerce",
+matieres:["SES","Français","Mathématiques"],
+priorite:["creer","communiquer"],
+relation:["equipe"],
+environnement:["bureau"],
+duree:5,
+diplome:"Diplôme en marketing, commerce ou communication.",
+parcours:"BTS, BUT, licence puis master ou école spécialisée selon le projet.",
+filieres:["generale","technologique"],
+description:"Participe à la stratégie de présentation et de développement des produits ou services.",
+qualites:"Créativité, analyse et communication."
+},
+{
+nom:"Architecte",
+domaine:"construction",
+matieres:["Mathématiques","Arts plastiques","Physique-chimie"],
+priorite:["creer","construire"],
+relation:["equipe","public"],
+environnement:["bureau"],
+duree:5,
+diplome:"Diplôme d'État d'architecte, avec possibilité de formation complémentaire.",
+parcours:"Études dans une école nationale supérieure d'architecture.",
+filieres:["generale","technologique"],
+description:"Imagine et conçoit des bâtiments et des espaces.",
+qualites:"Créativité, précision et vision dans l'espace."
+},
+{
+nom:"Électricien",
+domaine:"industrie",
+matieres:["Mathématiques","Physique-chimie","Technologie"],
+priorite:["construire"],
+relation:["equipe"],
+environnement:["atelier","exterieur"],
+duree:2,
+diplome:"CAP, bac professionnel ou autre formation spécialisée en électricité.",
+parcours:"Formation professionnelle, apprentissage ou poursuite d'études techniques.",
+filieres:["professionnelle","technologique"],
+description:"Installe, entretient et répare des équipements électriques.",
+qualites:"Précision, prudence et compétences techniques."
+},
+{
+nom:"Mécanicien automobile",
+domaine:"industrie",
+matieres:["Mathématiques","Physique-chimie","Technologie"],
+priorite:["construire","analyser"],
+relation:["equipe"],
+environnement:["atelier"],
+duree:2,
+diplome:"CAP ou bac professionnel en maintenance des véhicules, entre autres.",
+parcours:"Formation professionnelle avec possibilité d'apprentissage et de spécialisation.",
+filieres:["professionnelle"],
+description:"Entretient et répare les véhicules.",
+qualites:"Habileté, logique et méthode."
+},
+{
+nom:"Graphiste",
+domaine:"art",
+matieres:["Arts plastiques","Informatique","Français"],
+priorite:["creer"],
+relation:["equipe"],
+environnement:["bureau"],
+duree:2,
+diplome:"BTS, DN MADE ou autre diplôme en design graphique.",
+parcours:"Formations en design, communication visuelle et arts appliqués.",
+filieres:["generale","technologique","professionnelle"],
+description:"Crée des visuels pour des marques, des publications ou des supports numériques.",
+qualites:"Créativité, sens visuel et maîtrise des outils numériques."
+},
+{
+nom:"Photographe",
+domaine:"art",
+matieres:["Arts plastiques","Informatique"],
+priorite:["creer","communiquer"],
+relation:["public","seul"],
+environnement:["variable"],
+duree:2,
+diplome:"Formations en photographie, du bac professionnel aux études supérieures spécialisées.",
+parcours:"Différents parcours de formation et de spécialisation sont possibles.",
+filieres:["generale","technologique","professionnelle"],
+description:"Réalise des photographies pour différents clients, médias ou projets.",
+qualites:"Créativité, observation et maîtrise technique."
+},
+{
+nom:"Journaliste",
+domaine:"communication",
+matieres:["Français","Histoire-géographie","Anglais et langues"],
+priorite:["communiquer","analyser"],
+relation:["public","equipe"],
+environnement:["variable"],
+duree:3,
+diplome:"Licence, master ou diplôme d'école de journalisme.",
+parcours:"Études en information-communication, lettres, sciences politiques ou école spécialisée.",
+filieres:["generale"],
+description:"Recherche, vérifie et présente des informations au public.",
+qualites:"Curiosité, expression écrite et esprit critique."
+},
+{
+nom:"Paysagiste",
+domaine:"nature",
+matieres:["SVT","Arts plastiques","Technologie"],
+priorite:["creer","proteger"],
+relation:["equipe"],
+environnement:["exterieur"],
+duree:2,
+diplome:"Bac professionnel, BTS ou diplôme supérieur en paysage selon le métier visé.",
+parcours:"Formations professionnelles et supérieures en aménagement paysager.",
+filieres:["professionnelle","technologique","generale"],
+description:"Imagine, aménage et entretient des espaces extérieurs.",
+qualites:"Créativité, intérêt pour la nature et sens pratique."
+},
+{
+nom:"Ingénieur en environnement",
+domaine:"nature",
+matieres:["SVT","Mathématiques","Physique-chimie"],
+priorite:["proteger","analyser"],
+relation:["equipe"],
+environnement:["bureau","exterieur"],
+duree:5,
+diplome:"Diplôme d'ingénieur ou master spécialisé en environnement.",
+parcours:"Études scientifiques puis spécialisation en environnement ou développement durable.",
+filieres:["generale","technologique"],
+description:"Travaille sur la protection des ressources, la pollution et les solutions environnementales.",
+qualites:"Analyse, intérêt pour l'écologie et rigueur."
+},
+{
+nom:"Éducateur sportif",
+domaine:"sport",
+matieres:["EPS","SVT"],
+priorite:["aider","bouger"],
+relation:["public","equipe"],
+environnement:["exterieur","variable"],
+duree:2,
+diplome:"BPJEPS, DEJEPS ou autre diplôme adapté à la discipline.",
+parcours:"Formations professionnelles sportives selon la spécialité et les conditions d'accès.",
+filieres:["professionnelle","generale","technologique"],
+description:"Encadre des activités physiques et accompagne les pratiquants.",
+qualites:"Pédagogie, dynamisme et sens des responsabilités."
+},
+{
+nom:"Pompier",
+domaine:"securite",
+matieres:["EPS","SVT","Physique-chimie"],
+priorite:["aider","proteger","bouger"],
+relation:["equipe","public"],
+environnement:["exterieur","variable"],
+duree:0,
+diplome:"Les conditions et formations dépendent du statut et du recrutement.",
+parcours:"Plusieurs voies existent, notamment comme sapeur-pompier volontaire ou professionnel.",
+filieres:["generale","technologique","professionnelle"],
+description:"Participe aux secours, à la prévention et à la protection des personnes.",
+qualites:"Esprit d'équipe, sang-froid et sens du service."
+},
+{
+nom:"Agent de voyage",
+domaine:"tourisme",
+matieres:["Anglais et langues","Géographie","Français"],
+priorite:["communiquer","organiser"],
+relation:["public"],
+environnement:["bureau"],
+duree:2,
+diplome:"BTS tourisme ou formation adaptée.",
+parcours:"Formations en tourisme, accueil et langues.",
+filieres:["generale","technologique","professionnelle"],
+description:"Conseil et organise des voyages et séjours pour les clients.",
+qualites:"Écoute, organisation et langues étrangères."
+},
+{
+nom:"Pilote de ligne",
+domaine:"transport",
+matieres:["Mathématiques","Physique-chimie","Anglais et langues"],
+priorite:["analyser","bouger"],
+relation:["equipe"],
+environnement:["variable"],
+duree:5,
+diplome:"Licence de pilote et qualifications professionnelles requises.",
+parcours:"Plusieurs voies de formation existent, avec des conditions médicales et de sélection spécifiques.",
+filieres:["generale"],
+description:"Conduit un avion dans le respect des règles de sécurité et des procédures.",
+qualites:"Concentration, rigueur et maîtrise de l'anglais."
+}
+];
+
+function valeursSelectionnees(id) {
+    return Array.from(
+        document.querySelectorAll('input[name="' + id + '"]:checked')
+    ).map(element => element.value);
+}
+
+function calculerMetiers() {
+    const aimees = valeursSelectionnees("matieresAimees")
+        .filter(x => x !== "Je ne sais pas encore");
+
+    const fortes = valeursSelectionnees("matieresFortes")
+        .filter(x => x !== "Je ne sais pas encore");
+
+    const domainesChoisis = valeursSelectionnees("domaines")
+        .filter(x => x !== "inconnu");
+
+    const relation = document.getElementById("relation").value;
+    const environnement = document.getElementById("environnement").value;
+    const etudes = document.getElementById("etudes").value;
+    const duree = document.getElementById("duree").value;
+    const priorite = document.getElementById("priorite").value;
+    const classe = document.getElementById("classe").value;
+    const filiere = document.getElementById("filiere").value;
+    const age = document.getElementById("age").value;
+
+    const resultats = metiers.map(metier => {
+        let score = 0;
+
+        if (domainesChoisis.includes(metier.domaine)) score += 5;
+
+        aimees.forEach(matiere => {
+            if (metier.matieres.includes(matiere)) score += 2;
+        });
+
+        fortes.forEach(matiere => {
+            if (metier.matieres.includes(matiere)) score += 1;
+        });
+
+        if (metier.priorite.includes(priorite)) score += 3;
+        if (metier.relation.includes(relation)) score += 2;
+        if (metier.environnement.includes(environnement)) score += 2;
+
+        if (duree !== "inconnu" && duree !== "ouvert") {
+            const limite = Number(duree);
+            if (metier.duree === 0 || metier.duree <= limite) {
+                score += 2;
+            } else {
+                score -= 1;
+            }
+        }
+
+        if (etudes === "courtes" && metier.duree > 5) score -= 1;
+        if (etudes === "longues" && metier.duree >= 5) score += 1;
+        if (etudes === "pratique" &&
+            metier.filieres.includes("professionnelle")) score += 1;
+
+        return {...metier, score};
+    });
+
+    resultats.sort((a,b) => b.score - a.score);
+
+    const meilleurs = resultats.slice(0, 8);
+
+    afficherResultats(meilleurs, {
+        age, classe, filiere, aimees, fortes
+    });
+}
+
+function afficherResultats(meilleurs, profil) {
+    const zone = document.getElementById("resultats");
+    const resume = document.getElementById("profilResume");
+    const liste = document.getElementById("listeMetiers");
+    const filiereZone = document.getElementById("filiereResultat");
+
+    zone.classList.remove("hidden");
+
+    let texteProfil = "Voici les pistes obtenues à partir de tes réponses.";
+
+    if (profil.age) texteProfil += " Âge renseigné : " + profil.age + " ans.";
+    if (profil.classe !== "inconnu") {
+        texteProfil += " Classe : " + profil.classe + ".";
+    }
+
+    resume.textContent = texteProfil;
+
+    liste.innerHTML = "";
+
+    meilleurs.forEach((metier, index) => {
+        const carte = document.createElement("div");
+        carte.className = "card result-card";
+
+        const titre = document.createElement("h3");
+        titre.textContent = (index + 1) + ". " + metier.nom;
+        carte.appendChild(titre);
+
+        const domaine = document.createElement("span");
+        domaine.className = "tag";
+        domaine.textContent = "Domaine : " + metier.domaine;
+        carte.appendChild(domaine);
+
+        const dureeTexte = metier.duree === 0
+            ? "Durée variable selon le parcours"
+            : "Environ " + metier.duree + " ans après le bac";
+
+        const infos = [
+            ["En quoi consiste ce métier ?", metier.description],
+            ["Diplôme possible", metier.diplome],
+            ["Parcours d'études", metier.parcours],
+            ["Durée indicative", dureeTexte],
+            ["Qualités utiles", metier.qualites]
+        ];
+
+        infos.forEach(info => {
+            const p = document.createElement("p");
+            p.className = "detail";
+
+            const strong = document.createElement("strong");
+            strong.textContent = info[0] + " : ";
+
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(info[1]));
+            carte.appendChild(p);
+        });
+
+        liste.appendChild(carte);
+    });
+
+    const compteFiliere = {
+        generale: 0,
+        technologique: 0,
+        professionnelle: 0
+    };
+
+    meilleurs.forEach(metier => {
+        metier.filieres.forEach(f => {
+            if (compteFiliere[f] !== undefined) compteFiliere[f]++;
+        });
+    });
+
+    const classement = Object.entries(compteFiliere)
+        .sort((a,b) => b[1] - a[1]);
+
+    const noms = {
+        generale: "Voie générale",
+        technologique: "Voie technologique",
+        professionnelle: "Voie professionnelle"
+    };
+
+    const premiere = classement[0][0];
+
+    filiereZone.innerHTML = `
+        <div class="filiere-box">
+            <h3>🎓 Une piste de filière à explorer</h3>
+            <p>Parmi les métiers proposés, plusieurs peuvent être accessibles par :</p>
+            <h2>${noms[premiere]}</h2>
+            <p>
+                Cette voie apparaît dans plusieurs parcours des métiers
+                proposés. Cela ne signifie pas qu'elle est obligatoire :
+                d'autres voies peuvent aussi être possibles.
+            </p>
+            <p><strong>Autres voies à explorer :</strong>
+            ${classement.slice(1).map(x => noms[x[0]]).join(", ")}.</p>
+        </div>
+    `;
+
+    zone.scrollIntoView({behavior:"smooth"});
+}
+
+function recommencer() {
+    document.getElementById("questionnaire").reset?.();
+
+    document.querySelectorAll('#questionnaire input[type="checkbox"]')
+        .forEach(input => input.checked = false);
+
+    document.getElementById("resultats").classList.add("hidden");
+    document.getElementById("questionnaire")
+        .scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
